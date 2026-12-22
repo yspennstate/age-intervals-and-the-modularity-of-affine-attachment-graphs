@@ -1,0 +1,437 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{tikz}
+\PassOptionsToPackage{hyphens}{url}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise]{cleveref}
+\setlength{\emergencystretch}{1.6em}
+\hypersetup{pdftitle={Age intervals and the modularity of affine attachment graphs},
+  pdfauthor={Yitzchak Shmalo}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\crefname{theorem}{Theorem}{Theorems}
+\crefname{corollary}{Corollary}{Corollaries}
+\crefname{lemma}{Lemma}{Lemmas}
+\crefname{section}{Section}{Sections}
+\crefname{table}{Table}{Tables}
+\crefname{figure}{Figure}{Figures}
+
+\newcommand{\one}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\modu}{\operatorname{mod}}
+
+\title{Age intervals and the modularity of affine attachment graphs}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of
+Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel.}}
+\date{December 22, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In an affine preferential attachment graph every new vertex sends $h$ edges, and an edge chooses its target with probability proportional to the degree plus a
+constant $\delta>0$ before the vertices are merged in groups of $h$. As the number of vertices and then $h$ tend to infinity, the modularity of this graph
+tends to the value $\mu_\delta$ of a variational problem over the partitions of the unit interval, where a point stands for the age of a vertex. We prove that
+the problem has a solution and that every solution consists of finitely many intervals. Interval arithmetic then shows that there are always exactly three intervals.
+We compute $\mu_\delta$ for seven values of $\delta$; for uniform attachment it is $0.144528\dots$ The proof uses the second-order condition at a point where the
+optimal class changes: it forces a jump of fixed size in the slope of a semiconvex function.
+\end{abstract}
+
+\noindent\textit{2020 Mathematics Subject Classification.} 05C80, 05C82, 49J99, 60C05.
+
+\noindent\textit{Keywords.} Modularity, preferential attachment, uniform attachment, graphon, community structure.
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The variational problem}
+The \emph{modularity} $\modu(G)$ of a finite graph $G$, introduced by Newman and Girvan~\cite{NG}, is the largest value of the score
+\begin{equation}\label{eq:mod}
+ \sum_{S\in\mathcal P}\Bigl[\frac{e(S)}{e(G)}-\Bigl(\frac{\operatorname{vol}(S)}{\operatorname{vol}(V)}\Bigr)^2\Bigr]
+\end{equation}
+over the partitions $\mathcal P$ of the vertex set $V$. Here $e(S)$ is the number of edges inside $S$ and $\operatorname{vol}(S)$ is the sum of the degrees in $S$.
+
+\phantomsection\label{def:G}Let $0<\delta<\infty$, and let $G_n^{h,\delta}$ be the graph that is built from $hn$ mini-vertices as follows. Mini-vertex $t$ sends one edge to a mini-vertex $s<t$ with probability proportional to
+$\deg(s)+\delta$, and to itself with probability proportional to $1+\delta$. Then each group of $h$ consecutive mini-vertices is merged into one vertex. For $\delta=\infty$ the target is uniform on
+$\{1,\dots,t\}$. Put
+\begin{equation}\label{eq:beta}
+ \beta=\frac1{2+\delta}\in[0,\tfrac12),\qquad \gamma=\frac12-\beta,
+\end{equation}
+with $\beta=0$ for $\delta=\infty$. For a measurable set $S\subseteq[0,1]$ with indicator function $a$ let
+\begin{equation}\label{eq:AB}
+ A(t)=\int_0^t a(s)\,ds,\quad p(t)=(1-\beta)t^{\beta-1}\int_0^t a(s)s^{-\beta}\,ds,\quad B(t)=\int_0^t p(s)\,ds,\quad z(t)=\frac{A(t)-B(t)}t,
+\end{equation}
+\begin{equation}\label{eq:Phi}
+ \Phi_\delta(S)=\gamma\Bigl[\frac{z(1)^2}2+(1-\beta)\int_0^1z(t)^2\,dt\Bigr],\qquad \mu_\delta=\sup\sum_i\Phi_\delta(S_i),
+\end{equation}
+where the supremum is over all partitions of $[0,1]$ into finitely many measurable sets. The point $t\in[0,1]$ stands for the vertex $\lceil tn\rceil$. It was shown in \cite[Theorem 7]{PA} that for all $h\ge1$ and $\eps>0$
+\begin{equation}\label{eq:PA}
+ \bigl|\modu(G_n^{h,\delta})-\mu_\delta\bigr|\le 14h^{-1/2}+\eps
+\end{equation}
+with probability tending to one as $n\to\infty$, and that $\mu_\delta>0$. For $-1<\delta\le0$ the modularity has order $h^{-1/2}$, and no such limit appears.
+
+It was asked in \cite[Open problem 4]{PA} what $\mu_\delta$ is and whether the supremum is attained by finitely many intervals.
+
+\subsection{Results}
+We prove that the supremum is attained, that every partition that attains it consists of three intervals, and we compute $\mu_\delta$ for some values of $\delta$. We call a partition of $[0,1]$ into finitely many measurable sets \emph{optimal} if it attains $\mu_\delta$.
+
+\begin{theorem}\label{thm:main}
+Let $0<\delta\le\infty$. The supremum in \eqref{eq:Phi} is attained. If a partition of $[0,1]$ into finitely many measurable sets attains it, then each of its sets is, up to a null set, a finite union of intervals.
+\end{theorem}
+
+Let $w$ and $f$ be the functions on $(0,1]$ given by
+\begin{equation}\label{eq:w}
+ w(t)=\frac{(1-\beta)t^{-\beta}-(1-2\beta)}\beta\quad(\beta>0),\qquad w(t)=1+\ln\tfrac1t\quad(\beta=0),\qquad f(t)=t\,w(t)^2 .
+\end{equation}
+
+\begin{theorem}\label{thm:count}
+Let $0<\delta\le\infty$, and let $0<t_1<\dots<t_{N-1}<1$ be the points at which an optimal partition changes from one set to another, with $t_N=1$. Then
+\begin{equation}\label{eq:S}
+ \sum_{n=1}^{N-1}\Bigl[\frac{1-f(t_n)}{1-2\beta}+\Bigl(\frac{t_n}{t_{n+1}}\Bigr)^{1-\beta}\Bigr]\le1-\frac12\int_0^{t_1}w(s)\,ds .
+\end{equation}
+Moreover
+\begin{equation}\label{eq:N}
+ N-1\le\frac1\kappa\Bigl(2+(1-\beta)\ln\frac1\tau\Bigr),\qquad \kappa=\frac{2(1-\beta)-4(1-\beta)^{1/\beta}}{1-2\beta}>0,
+\end{equation}
+where $(1-\beta)^{1/\beta}$ means $1/e$ for $\beta=0$, and $\tau$ is the smallest solution of $f(\tau)=2\beta$ if $\beta>0$ and of $f(\tau)=\frac12$ if $\beta=0$.
+\end{theorem}
+
+The bound does not depend on the number of sets in the partition, and this is why the supremum over all finite partitions is attained.
+
+For the graph this says that age classes are almost optimal. Let $x_0=0<x_1<\dots<x_N=1$ be the end points of an optimal partition of $[0,1]$. Give two vertices of $G_n^{h,\delta}$ the same class if the points $v/n$ lie in the same
+set of that partition.
+
+\begin{corollary}\label{cor:graph}
+Let $0<\delta\le\infty$, $h\ge1$ and $\eps>0$. With probability tending to one as $n\to\infty$ the score of this partition of the vertices is at least $\modu(G_n^{h,\delta})-28h^{-1/2}-\eps$.
+\end{corollary}
+\begin{proof}
+By the proof of \cite[Theorem 7]{PA}, with probability tending to one the score of every partition $\mathcal P$ of the vertices differs from $\sum_{S\in\mathcal P}\Phi_\delta(S^*)$ by at most $14h^{-1/2}+\eps/3$, where $S^*$ is the
+union of the intervals $(\frac{v-1}n,\frac vn]$ with $v\in S$. For the partition into age classes the sets $S^*$ converge almost everywhere to those of the optimal partition, so the sum tends to $\mu_\delta$ by \cite[Lemma 15(c)]{PA}. Now use \eqref{eq:PA}.
+\end{proof}
+
+The next theorem describes all optimal partitions. The proof is in \cref{sec:three} and uses a computer.
+
+\begin{theorem}\label{thm:three}
+Let $0<\delta\le\infty$. Up to null sets, every optimal partition consists of three intervals $[0,x]$, $(x,y]$, $(y,1]$ with $0<x<y<1$. For $\delta=\frac14$ and for all $\delta\ge0.45$ the numbers $x,y$ are unique. \Cref{tab:mu} gives $\mu_\delta$, $x$ and $y$ for seven values of $\delta$.
+\end{theorem}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$\delta$ & $\mu_\delta$ & $x$ & $y$\\
+\midrule
+$1/4$ & $0.021473212414$ & $0.156787911236$ & $0.212254258780$\\
+$1/2$ & $0.037271826452$ & $0.155668680803$ & $0.228596399925$\\
+$1$ & $0.059046253842$ & $0.154562205742$ & $0.250706168712$\\
+$2$ & $0.083589181370$ & $0.153798487356$ & $0.274735331115$\\
+$4$ & $0.105734824695$ & $0.153432248494$ & $0.295332475538$\\
+$8$ & $0.122034231053$ & $0.153299988326$ & $0.309713338934$\\
+$\infty$ & $0.144528166908$ & $0.153246401344$ & $0.328362637355$\\
+\bottomrule
+\end{tabular}
+\caption{The maximum and the end points of the intervals, with the digits cut off after the twelfth.}\label{tab:mu}
+\end{table}
+
+So for large $h$ there is a nearly optimal partition of the vertices into three classes: the oldest vertices, a second class, and the youngest vertices. For the values of $\delta$ in \cref{tab:mu} the oldest class has about $15$ percent of all vertices and the youngest class more than two thirds.
+
+\subsection{Related work}
+The problem is to maximise the modularity of a graphon; see \eqref{eq:K} for the kernel. Klimm, Jones and Schaub~\cite{KJS} studied modularity maximisation for graphons. One of their examples is a dense graph with uniform attachment, whose limit is
+the graphon $1-\max(x,y)$. Among partitions into three intervals they find numerically the best one, with cuts near $0.369$ and $0.463$. They do not prove that the best partition exists or that it consists of intervals. The kernel here is a
+different one, because $h$ stays fixed while $n$ grows. Janson, Lo, McDiarmid, Skeja and Skerman~\cite{JLMSS}
+study colourings of graphons and limits of graph partitions. They show that the maximum over colourings with a fixed number of colours is attained if a point may have a mixture of colours \cite[Theorem 4.13]{JLMSS}, and in
+\cite[Remark 4.14]{JLMSS} they discuss whether a pure colouring attains it. Our proof of existence for a fixed number of sets uses the same compactness. The functional \eqref{eq:Phi} is convex, and this gives a pure colouring here.
+The kernel in \eqref{eq:K} is unbounded near $0$.
+
+\section{Existence for a fixed number of sets}\label{sec:exist}
+We extend \eqref{eq:AB} and $\Phi=\Phi_\delta$ to all bounded measurable functions $a$ on $[0,1]$. Then $z$ is linear in $a$. \phantomsection\label{def:br}We write $\langle a,b\rangle=\int_0^1ab$ and use the same letter for a kernel and its integral operator. For $s,t\in(0,1]$ let
+\begin{equation}\label{eq:K}
+ K(s,t)=(1-\beta)\max(s,t)^{\beta-1}\min(s,t)^{-\beta}.
+\end{equation}
+By \cite[Lemma 15(b)]{PA}, $\Phi(a)=\int_0^1ap-\frac14(A(1)+B(1))^2$; the proof there uses only that $a$ is bounded. Here $\int_0^1ap=\frac12\langle a,Ka\rangle$ by symmetry. Exchanging the integrals in $B(1)$ gives $A(1)+B(1)=\langle w,a\rangle$ with $w$ from \eqref{eq:w}, and also $w=K1$. So
+\begin{equation}\label{eq:quad}
+ \Phi(a)=\tfrac12\langle a,La\rangle,\qquad L(s,t)=K(s,t)-\tfrac12w(s)w(t).
+\end{equation}
+For $a=1$ we have $z=0$, so $\int_0^1w=2$ and $L1=0$.
+
+\begin{lemma}\label{lem:exist}
+For every $k\ge1$ the sum $\sum_{i\le k}\Phi(S_i)$ has a maximum over the partitions of $[0,1]$ into $k$ measurable sets, some of which may be empty.
+\end{lemma}
+\begin{proof}
+Let $X_k$ be the set of vectors $(a_1,\dots,a_k)$ of measurable functions $a_i\ge0$ with $\sum_ia_i=1$. It is convex and compact in the weak-* topology of $L^\infty$, which is metrisable on it. Suppose that $a^{(j)}\to a$ in this topology with $0\le a^{(j)}\le1$. The functions
+$\one_{[0,t]}$ and $s^{-\beta}\one_{[0,t]}$ are integrable, so $A$ and $p$ converge at every $t$. As $0\le p\le1$, also $B$ converges, by dominated convergence, and so does $z$. As $|z|\le1$, $\Phi(a^{(j)})\to\Phi(a)$. So
+$J(a_1,\dots,a_k)=\sum_i\Phi(a_i)$ is continuous on $X_k$. It is convex by \eqref{eq:Phi}, since $z$ is linear in $a$. By Bauer's maximum principle it has a maximum at an extreme point of $X_k$. The extreme points are the vectors of
+indicator functions of the sets of a partition.
+\end{proof}
+
+\section{The change of sets}\label{sec:switch}
+\phantomsection\label{def:S}In this section $S_1,\dots,S_k$ is a partition into sets of positive measure that maximises $J$ among the partitions into $k$ sets. Let $a_i$ be the indicator function of $S_i$, let $p_i$ be its function $p$, and put
+\begin{equation}\label{eq:psi}
+ m_i=\tfrac12\langle w,a_i\rangle,\qquad \psi_i=La_i=Ka_i-m_iw .
+\end{equation}
+Then
+\begin{equation}\label{eq:sums}
+ \sum_im_i=1,\qquad \sum_ip_i=1,\qquad \sum_i\psi_i=0,\qquad m_i>0 .
+\end{equation}
+
+\begin{lemma}\label{lem:psi}
+The function $\psi_i$ is continuously differentiable on $(0,1]$, its derivative is Lipschitz on $[t_0,1]$ for every $t_0>0$, and
+\begin{equation}\label{eq:ode}
+ t\psi_i'(t)+\beta\psi_i(t)=(1-2\beta)\bigl(m_i-p_i(t)\bigr),\qquad \psi_i(1)=p_i(1)-m_i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+We have $Ka=p+t^{-\beta}R$ with $R(t)=(1-\beta)\int_t^1s^{\beta-1}a(s)\,ds$. Let $D=t\,d/dt$. Almost everywhere $Dp=(\beta-1)p+(1-\beta)a$, $(D+\beta)(t^{-\beta}R)=-(1-\beta)a$ and $(D+\beta)w=-(1-2\beta)$. In the sum the terms with $a$ cancel, and we get
+\eqref{eq:ode} almost everywhere. The right side is Lipschitz on $[t_0,1]$, and $\psi_i$ is absolutely continuous there. So $\psi_i'$ has a Lipschitz version and \eqref{eq:ode} holds everywhere. At $t=1$ we have $R=0$ and $w=1$.
+\end{proof}
+
+\begin{lemma}\label{lem:f}
+On $(0,1]$ we have $f\le4(1-\beta)^{1/\beta}<2(1-\beta)$, where $(1-\beta)^{1/\beta}$ means $1/e$ for $\beta=0$. So $2tL(t,t)=2(1-\beta)-f(t)$ is bounded below by a positive constant.
+\end{lemma}
+\begin{proof}
+The derivative of $\sqrt{f(t)}=\sqrt t\,w(t)$ vanishes only where $(1-\beta)t^{-\beta}=1$, and for $\beta=0$ only at $t=1/e$. There $w=2$. As $f(t)\to0$ for $t\to0$ and $f$ increases near $0$, this point is the maximum. For $\beta=0$ the claim is $4/e<2$. For $\beta>0$ it is
+$(1-\beta)^{(1-\beta)/\beta}<\frac12$. With $s=1-\beta\in(\frac12,1)$ the logarithm of the left side is $g(s)=s\ln s/(1-s)$. Its derivative $(\ln s+1-s)/(1-s)^2$ is negative, so $g(s)<g(\frac12)=\ln\frac12$. Finally $K(t,t)=(1-\beta)/t$.
+\end{proof}
+
+If a set $E\subseteq S_i$ is moved from $S_i$ to $S_j$, then by \eqref{eq:quad} $J$ changes by
+\begin{equation}\label{eq:move}
+ \langle\one_E,\psi_j-\psi_i\rangle+\langle\one_E,L\one_E\rangle ,
+\end{equation}
+and this is at most $0$.
+
+\begin{lemma}\label{lem:U}
+Let $U_i=\{t\in(0,1]:\psi_i(t)>\psi_l(t)\text{ for all }l\ne i\}$. Then $S_i=U_i$ up to a null set.
+\end{lemma}
+\begin{proof}
+Let $j\ne i$ and suppose that $E_0=\{t\in S_i:\psi_j(t)\ge\psi_i(t)\}$ has positive measure. By \cref{lem:f} and continuity, every point of $(0,1)$ has a neighbourhood $I$ with $L>0$ on $I\times I$. For one of them $E=E_0\cap I$ has positive measure. Then the first term in
+\eqref{eq:move} is at least $0$ and the second is positive, a contradiction. So $S_i\subseteq U_i$ up to a null set. The sets $U_i$ are disjoint and the $S_i$ cover $[0,1]$.
+\end{proof}
+
+The idea is now the following. A point belongs to the set whose function $\psi_i$ is the largest there; see \cref{fig:psi}. Where the largest function changes, the second-order term in \eqref{eq:move} forces the slope of the maximum to jump by a fixed amount. The derivatives of the $\psi_i$ are Lipschitz away from $0$, so only finitely many such jumps fit into an interval $[t_0,1]$ with $t_0>0$. The next lemma gives the jump.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}
+\draw[->] (0,0) -- (11.40,0) node[right] {$t$};
+\draw[->] (0,-3.36) -- (0,3.78);
+\draw[gray] (1.686,3.78) -- (1.686,-3.36) node[below,black] {$x$};
+\draw[gray] (3.612,3.78) -- (3.612,-3.36) node[below,black] {$y$};
+\draw[thick] (0.495,3.627) -- (0.561,3.312) -- (0.626,3.031) -- (0.692,2.779) -- (0.758,2.550) -- (0.823,2.339) -- (0.889,2.145) -- (0.955,1.965) -- (1.020,1.796) -- (1.086,1.639) -- (1.152,1.490) -- (1.217,1.350) -- (1.283,1.217) -- (1.349,1.090) -- (1.414,0.970) -- (1.480,0.855) -- (1.546,0.745) -- (1.611,0.640) -- (1.677,0.539) -- (1.686,0.526) -- (1.742,0.444) -- (1.808,0.357) -- (1.874,0.277) -- (1.939,0.205) -- (2.005,0.138) -- (2.071,0.076) -- (2.136,0.019) -- (2.202,-0.033) -- (2.268,-0.081) -- (2.333,-0.126) -- (2.399,-0.168) -- (2.465,-0.206) -- (2.530,-0.242) -- (2.596,-0.275) -- (2.662,-0.306) -- (2.727,-0.335) -- (2.793,-0.362) -- (2.859,-0.387) -- (2.924,-0.410) -- (2.990,-0.432) -- (3.056,-0.452) -- (3.121,-0.472) -- (3.187,-0.489) -- (3.253,-0.506) -- (3.318,-0.521) -- (3.384,-0.536) -- (3.450,-0.550) -- (3.515,-0.562) -- (3.581,-0.574) -- (3.612,-0.580) -- (3.646,-0.585) -- (3.712,-0.596) -- (3.778,-0.605) -- (3.843,-0.614) -- (3.909,-0.623) -- (3.975,-0.631) -- (4.040,-0.638) -- (4.106,-0.645) -- (4.172,-0.651) -- (4.237,-0.657) -- (4.303,-0.662) -- (4.369,-0.667) -- (4.434,-0.672) -- (4.500,-0.676) -- (4.566,-0.680) -- (4.631,-0.684) -- (4.697,-0.687) -- (4.763,-0.690) -- (4.828,-0.693) -- (4.894,-0.695) -- (4.960,-0.697) -- (5.025,-0.699) -- (5.091,-0.701) -- (5.157,-0.702) -- (5.222,-0.703) -- (5.288,-0.705) -- (5.354,-0.705) -- (5.419,-0.706) -- (5.485,-0.707) -- (5.551,-0.707) -- (5.616,-0.707) -- (5.682,-0.707) -- (5.747,-0.707) -- (5.813,-0.707) -- (5.879,-0.707) -- (5.944,-0.706) -- (6.010,-0.706) -- (6.076,-0.705) -- (6.141,-0.704) -- (6.207,-0.703) -- (6.273,-0.702) -- (6.338,-0.701) -- (6.404,-0.700) -- (6.470,-0.699) -- (6.535,-0.697) -- (6.601,-0.696) -- (6.667,-0.694) -- (6.732,-0.693) -- (6.798,-0.691) -- (6.864,-0.689) -- (6.929,-0.687) -- (6.995,-0.686) -- (7.061,-0.684) -- (7.126,-0.682) -- (7.192,-0.680) -- (7.258,-0.677) -- (7.323,-0.675) -- (7.389,-0.673) -- (7.455,-0.671) -- (7.520,-0.669) -- (7.586,-0.666) -- (7.652,-0.664) -- (7.717,-0.662) -- (7.783,-0.659) -- (7.849,-0.657) -- (7.914,-0.654) -- (7.980,-0.652) -- (8.045,-0.649) -- (8.111,-0.647) -- (8.177,-0.644) -- (8.242,-0.641) -- (8.308,-0.639) -- (8.374,-0.636) -- (8.439,-0.633) -- (8.505,-0.631) -- (8.571,-0.628) -- (8.636,-0.625) -- (8.702,-0.622) -- (8.768,-0.619) -- (8.833,-0.617) -- (8.899,-0.614) -- (8.965,-0.611) -- (9.030,-0.608) -- (9.096,-0.605) -- (9.162,-0.602) -- (9.227,-0.599) -- (9.293,-0.596) -- (9.359,-0.593) -- (9.424,-0.590) -- (9.490,-0.587) -- (9.556,-0.585) -- (9.621,-0.582) -- (9.687,-0.579) -- (9.753,-0.576) -- (9.818,-0.573) -- (9.884,-0.569) -- (9.950,-0.566) -- (10.015,-0.563) -- (10.081,-0.560) -- (10.146,-0.557) -- (10.212,-0.554) -- (10.278,-0.551) -- (10.343,-0.548) -- (10.409,-0.545) -- (10.475,-0.542) -- (10.540,-0.539) -- (10.606,-0.536) -- (10.672,-0.533) -- (10.737,-0.530) -- (10.803,-0.527) -- (10.869,-0.524) -- (10.934,-0.520) -- (11.000,-0.517);
+\draw[thick,dashed] (0.495,-0.419) -- (0.561,-0.323) -- (0.626,-0.238) -- (0.692,-0.161) -- (0.758,-0.091) -- (0.823,-0.027) -- (0.889,0.032) -- (0.955,0.087) -- (1.020,0.138) -- (1.086,0.186) -- (1.152,0.232) -- (1.217,0.274) -- (1.283,0.315) -- (1.349,0.353) -- (1.414,0.390) -- (1.480,0.425) -- (1.546,0.459) -- (1.611,0.491) -- (1.677,0.522) -- (1.686,0.526) -- (1.742,0.549) -- (1.808,0.571) -- (1.874,0.588) -- (1.939,0.600) -- (2.005,0.608) -- (2.071,0.613) -- (2.136,0.615) -- (2.202,0.614) -- (2.268,0.611) -- (2.333,0.605) -- (2.399,0.598) -- (2.465,0.589) -- (2.530,0.578) -- (2.596,0.567) -- (2.662,0.554) -- (2.727,0.540) -- (2.793,0.525) -- (2.859,0.509) -- (2.924,0.492) -- (2.990,0.475) -- (3.056,0.457) -- (3.121,0.439) -- (3.187,0.420) -- (3.253,0.401) -- (3.318,0.381) -- (3.384,0.361) -- (3.450,0.341) -- (3.515,0.320) -- (3.581,0.300) -- (3.612,0.290) -- (3.646,0.279) -- (3.712,0.259) -- (3.778,0.240) -- (3.843,0.222) -- (3.909,0.205) -- (3.975,0.188) -- (4.040,0.173) -- (4.106,0.158) -- (4.172,0.143) -- (4.237,0.130) -- (4.303,0.116) -- (4.369,0.104) -- (4.434,0.092) -- (4.500,0.080) -- (4.566,0.069) -- (4.631,0.059) -- (4.697,0.049) -- (4.763,0.039) -- (4.828,0.030) -- (4.894,0.021) -- (4.960,0.013) -- (5.025,0.005) -- (5.091,-0.003) -- (5.157,-0.011) -- (5.222,-0.018) -- (5.288,-0.025) -- (5.354,-0.031) -- (5.419,-0.038) -- (5.485,-0.044) -- (5.551,-0.049) -- (5.616,-0.055) -- (5.682,-0.060) -- (5.747,-0.065) -- (5.813,-0.070) -- (5.879,-0.075) -- (5.944,-0.079) -- (6.010,-0.084) -- (6.076,-0.088) -- (6.141,-0.092) -- (6.207,-0.095) -- (6.273,-0.099) -- (6.338,-0.102) -- (6.404,-0.106) -- (6.470,-0.109) -- (6.535,-0.112) -- (6.601,-0.115) -- (6.667,-0.117) -- (6.732,-0.120) -- (6.798,-0.122) -- (6.864,-0.125) -- (6.929,-0.127) -- (6.995,-0.129) -- (7.061,-0.131) -- (7.126,-0.133) -- (7.192,-0.135) -- (7.258,-0.136) -- (7.323,-0.138) -- (7.389,-0.140) -- (7.455,-0.141) -- (7.520,-0.142) -- (7.586,-0.144) -- (7.652,-0.145) -- (7.717,-0.146) -- (7.783,-0.147) -- (7.849,-0.148) -- (7.914,-0.149) -- (7.980,-0.150) -- (8.045,-0.151) -- (8.111,-0.151) -- (8.177,-0.152) -- (8.242,-0.152) -- (8.308,-0.153) -- (8.374,-0.153) -- (8.439,-0.154) -- (8.505,-0.154) -- (8.571,-0.155) -- (8.636,-0.155) -- (8.702,-0.155) -- (8.768,-0.155) -- (8.833,-0.155) -- (8.899,-0.155) -- (8.965,-0.155) -- (9.030,-0.155) -- (9.096,-0.155) -- (9.162,-0.155) -- (9.227,-0.155) -- (9.293,-0.155) -- (9.359,-0.155) -- (9.424,-0.155) -- (9.490,-0.154) -- (9.556,-0.154) -- (9.621,-0.154) -- (9.687,-0.153) -- (9.753,-0.153) -- (9.818,-0.153) -- (9.884,-0.152) -- (9.950,-0.152) -- (10.015,-0.151) -- (10.081,-0.151) -- (10.146,-0.150) -- (10.212,-0.149) -- (10.278,-0.149) -- (10.343,-0.148) -- (10.409,-0.148) -- (10.475,-0.147) -- (10.540,-0.146) -- (10.606,-0.146) -- (10.672,-0.145) -- (10.737,-0.144) -- (10.803,-0.143) -- (10.869,-0.142) -- (10.934,-0.142) -- (11.000,-0.141);
+\draw[thick,dotted] (0.495,-3.208) -- (0.561,-2.988) -- (0.626,-2.793) -- (0.692,-2.618) -- (0.758,-2.459) -- (0.823,-2.312) -- (0.889,-2.177) -- (0.955,-2.052) -- (1.020,-1.935) -- (1.086,-1.825) -- (1.152,-1.722) -- (1.217,-1.624) -- (1.283,-1.532) -- (1.349,-1.444) -- (1.414,-1.360) -- (1.480,-1.280) -- (1.546,-1.204) -- (1.611,-1.131) -- (1.677,-1.061) -- (1.686,-1.051) -- (1.742,-0.993) -- (1.808,-0.928) -- (1.874,-0.865) -- (1.939,-0.804) -- (2.005,-0.746) -- (2.071,-0.689) -- (2.136,-0.634) -- (2.202,-0.581) -- (2.268,-0.529) -- (2.333,-0.479) -- (2.399,-0.430) -- (2.465,-0.383) -- (2.530,-0.336) -- (2.596,-0.291) -- (2.662,-0.247) -- (2.727,-0.205) -- (2.793,-0.163) -- (2.859,-0.122) -- (2.924,-0.082) -- (2.990,-0.043) -- (3.056,-0.005) -- (3.121,0.033) -- (3.187,0.069) -- (3.253,0.105) -- (3.318,0.141) -- (3.384,0.175) -- (3.450,0.209) -- (3.515,0.242) -- (3.581,0.275) -- (3.612,0.290) -- (3.646,0.306) -- (3.712,0.337) -- (3.778,0.365) -- (3.843,0.392) -- (3.909,0.418) -- (3.975,0.442) -- (4.040,0.465) -- (4.106,0.487) -- (4.172,0.508) -- (4.237,0.527) -- (4.303,0.546) -- (4.369,0.563) -- (4.434,0.580) -- (4.500,0.596) -- (4.566,0.611) -- (4.631,0.625) -- (4.697,0.638) -- (4.763,0.651) -- (4.828,0.663) -- (4.894,0.674) -- (4.960,0.684) -- (5.025,0.695) -- (5.091,0.704) -- (5.157,0.713) -- (5.222,0.721) -- (5.288,0.729) -- (5.354,0.737) -- (5.419,0.744) -- (5.485,0.750) -- (5.551,0.756) -- (5.616,0.762) -- (5.682,0.768) -- (5.747,0.773) -- (5.813,0.777) -- (5.879,0.781) -- (5.944,0.785) -- (6.010,0.789) -- (6.076,0.793) -- (6.141,0.796) -- (6.207,0.798) -- (6.273,0.801) -- (6.338,0.803) -- (6.404,0.805) -- (6.470,0.807) -- (6.535,0.809) -- (6.601,0.810) -- (6.667,0.811) -- (6.732,0.812) -- (6.798,0.813) -- (6.864,0.814) -- (6.929,0.814) -- (6.995,0.815) -- (7.061,0.815) -- (7.126,0.815) -- (7.192,0.814) -- (7.258,0.814) -- (7.323,0.813) -- (7.389,0.813) -- (7.455,0.812) -- (7.520,0.811) -- (7.586,0.810) -- (7.652,0.809) -- (7.717,0.808) -- (7.783,0.806) -- (7.849,0.805) -- (7.914,0.803) -- (7.980,0.802) -- (8.045,0.800) -- (8.111,0.798) -- (8.177,0.796) -- (8.242,0.794) -- (8.308,0.792) -- (8.374,0.790) -- (8.439,0.787) -- (8.505,0.785) -- (8.571,0.782) -- (8.636,0.780) -- (8.702,0.777) -- (8.768,0.775) -- (8.833,0.772) -- (8.899,0.769) -- (8.965,0.766) -- (9.030,0.763) -- (9.096,0.761) -- (9.162,0.758) -- (9.227,0.755) -- (9.293,0.751) -- (9.359,0.748) -- (9.424,0.745) -- (9.490,0.742) -- (9.556,0.739) -- (9.621,0.735) -- (9.687,0.732) -- (9.753,0.729) -- (9.818,0.725) -- (9.884,0.722) -- (9.950,0.718) -- (10.015,0.715) -- (10.081,0.711) -- (10.146,0.707) -- (10.212,0.704) -- (10.278,0.700) -- (10.343,0.696) -- (10.409,0.693) -- (10.475,0.689) -- (10.540,0.685) -- (10.606,0.681) -- (10.672,0.678) -- (10.737,0.674) -- (10.803,0.670) -- (10.869,0.666) -- (10.934,0.662) -- (11.000,0.658);
+\node[above] at (11.00,0) {$1$};
+\node[below] at (6.600,-0.746) {$\psi_1$};
+\node[above] at (6.600,0.860) {$\psi_3$};
+\node[above] at (6.600,-0.085) {$\psi_2$};
+\end{tikzpicture}
+\caption{The functions $\psi_1$ (solid), $\psi_2$ (dashed) and $\psi_3$ (dotted) for uniform attachment and the partition of \cref{tab:mu}, drawn for $t\ge0.045$. Each interval is the set where its own function is the largest. At $x$ and $y$ the slope of the maximum jumps.}\label{fig:psi}
+\end{figure}
+
+\begin{lemma}\label{lem:jump}
+Let $0<r<1$ be the right end point of a component of $U_i$. There is $j\ne i$ with $\psi_j(r)=\psi_i(r)=\max_l\psi_l(r)$, and for every such $j$
+\begin{equation}\label{eq:E}
+ r\bigl(\psi_j'(r)-\psi_i'(r)\bigr)=(1-2\beta)\bigl(m_j-m_i+p_i(r)-p_j(r)\bigr)\ge2(1-\beta)-f(r)>0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+By continuity $\psi_i(r)\ge\psi_l(r)$ for all $l$, and equality holds for some $l=j$ because $r\notin U_i$. Let $E=(r-\eta,r)$ with small $\eta>0$, so that $E\subseteq U_i$. The function $\psi_j-\psi_i$ vanishes at $r$, so \eqref{eq:move} equals
+\[
+ -\tfrac12\bigl(\psi_j'(r)-\psi_i'(r)\bigr)\eta^2+L(r,r)\eta^2+o(\eta^2).
+\]
+It is at most $0$, so $\psi_j'(r)-\psi_i'(r)\ge2L(r,r)$. Multiply by $r$ and use \cref{lem:f} for the right side and \eqref{eq:ode} for the left side.
+\end{proof}
+
+\begin{lemma}\label{lem:finite}
+For every $t_0>0$ only finitely many components of the sets $U_1,\dots,U_k$ meet $[t_0,1]$.
+\end{lemma}
+\begin{proof}
+Let $M=\max_l\psi_l$. By \cref{lem:psi} there is $C$ such that $\psi_l(t)+Ct^2/2$ is convex on $[t_0,1]$ for every $l$. So $M(t)+Ct^2/2$ is convex on $[t_0,1]$, and its one-sided derivatives are bounded. Let $r\in(t_0,1)$ be the right end point of a component of $U_i$, and let $j$ be as in \cref{lem:jump}. The left
+derivative of $M$ at $r$ is $\psi_i'(r)$ and the right derivative is at least $\psi_j'(r)$. By \eqref{eq:E} and \cref{lem:f} the slope jumps at $r$ by at least a positive constant. So there are finitely many such points $r$. Different components have different right end points, so
+at most one further component meets $[t_0,1]$, the one with the right end point $1$.
+\end{proof}
+
+By \cref{lem:U} the sets $U_i$ cover $[0,1]$ up to a null set. So on $[t_0,1]$ the partition consists of finitely many intervals. At the common end point $r$ of two consecutive intervals with the sets $S_i$ and $S_j$ we have $\psi_i(r)=\psi_j(r)=M(r)$, and
+\eqref{eq:E} holds for this pair. Here $j\ne i$: by \eqref{eq:E} some $\psi_l$ is larger than $\psi_i$ to the right of $r$. \phantomsection\label{def:ch}We call $r$ a \emph{change} from $i$ to $j$.
+
+\section{Counting the changes}\label{sec:count}
+We divide \eqref{eq:E} by $1-2\beta$. At a change from $i$ to $j$ at the point $t$
+\begin{equation}\label{eq:E2}
+ m_j-m_i+p_i(t)-p_j(t)\ge1+\frac{1-f(t)}{1-2\beta}.
+\end{equation}
+
+\begin{lemma}\label{lem:zero}
+If $\beta>0$, every change $t$ satisfies $f(t)>2\beta$. If $\beta=0$, there is at most one change $t$ with $t\le\tau$, where $\tau$ is as in \cref{thm:count}.
+\end{lemma}
+\begin{proof}
+The left side of \eqref{eq:E2} is less than $2$, since $m_i>0$, $m_j\le1$ and $0\le p_i,p_j\le1$. For $\beta>0$ this gives $f(t)>2\beta$. Let $\beta=0$. As $p_i-p_j\le1$, we get $m_j>1-f(t)$, because $m_i>0$. As $f$ increases on $(0,1/e]$ and $f(1/e)=4/e>\frac12$, we have $f\le\frac12$ on $(0,\tau]$. If two changes were in
+$(0,\tau]$, there would be two consecutive ones, from $i$ to $j$ and from $j$ to $l$, by \cref{lem:finite}. Then $m_j>\frac12$ and $m_l>\frac12$ with $j\ne l$, against \eqref{eq:sums}.
+\end{proof}
+
+As $f(t)\to0$ for $t\to0$, the number of changes is finite. So the partition consists of finitely many intervals, up to null sets. Let $t_1<\dots<t_{N-1}$ be the changes and $t_N=1$.
+
+\begin{proof}[Proof of \cref{thm:count}]
+Let $c(t)$ be the index of the set at $t$ and let $Y(t)=m_{c(t)}-p_{c(t)}(t)$. At $t_n$ the function $Y$ rises by at least $1+(1-f(t_n))/(1-2\beta)$, by \eqref{eq:E2}. On an interval of the set $S_c$ we have $tp_c'=(1-\beta)(1-p_c)$, so $1-p_c(t)$ is a multiple of $t^{-(1-\beta)}$. So on $(t_{n-1},t_n)$ with $n\ge2$ the
+function $Y$ falls by
+\[
+ \bigl(1-p_c(t_{n-1})\bigr)\Bigl(1-\Bigl(\frac{t_{n-1}}{t_n}\Bigr)^{1-\beta}\Bigr)\le1-\Bigl(\frac{t_{n-1}}{t_n}\Bigr)^{1-\beta}.
+\]
+On $(0,t_1)$ we have $p_c=1$ and $Y=m_{c(0+)}-1\ge\frac12\int_0^{t_1}w-1$. At the end $Y(1)=-\psi_{c(1)}(1)=-\max_l\psi_l(1)\le0$ by \eqref{eq:ode} and \eqref{eq:sums}. We add the changes of $Y$ from $0$ to $1$ and get \eqref{eq:S}.
+
+By \cref{lem:f} each rise is at least $\kappa$, and $\kappa>0$. By \cref{lem:zero} all changes, except possibly $t_1$, are larger than $\tau$. The fall on the interval that starts at $t_1$ is at most $1$. By $1-x\le\ln(1/x)$ the other falls add up to at most $(1-\beta)\ln(1/\tau)$. As $Y$ starts at a value of at least $-1$ and ends at a value of
+at most $0$, $(N-1)\kappa\le2+(1-\beta)\ln(1/\tau)$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:main}]
+Let $N_0$ be an integer larger than one plus the bound in \eqref{eq:N}, and let $\mu^{(k)}$ be the maximum in \cref{lem:exist}. It does not decrease in $k$. For given $k$ take a partition that attains $\mu^{(k)}$ and drop its null sets. The remaining $k'\le k$ sets maximise $J$ among the partitions into $k'$ sets, and the proof of \cref{thm:count} uses only this. There are at most $N_0$ intervals, and so
+at most $N_0$ sets. So $\mu^{(k)}=\mu^{(N_0)}$ for $k\ge N_0$, and $\mu_\delta=\mu^{(N_0)}$ is attained. If any partition into finitely many sets attains $\mu_\delta$, then after null sets are dropped it is a maximiser for its own number of sets, and by the above it consists of finitely many intervals.
+\end{proof}
+
+\section{Three intervals}\label{sec:three}
+In this section we prove \cref{thm:three}. \phantomsection\label{def:V}We write $V(t)=\frac12\int_0^tw$, so $V(1)=1$, and $\varphi(t)=(1-f(t))/(1-2\beta)$. The first step needs no computer.
+
+\begin{lemma}\label{lem:ends}
+Let $0<x<y<1$. Then $\langle\one_{[0,x]},L\one_{(y,1]}\rangle<0$. So no set of an optimal partition is of the form $[0,x]\cup(y,1]$ up to a null set.
+\end{lemma}
+\begin{proof}
+Let $\beta>0$. By \eqref{eq:K}, \eqref{eq:quad} and \eqref{eq:w}
+\[
+ \langle\one_{[0,x]},L\one_{(y,1]}\rangle=\frac{x^{1-\beta}(1-y^\beta)}\beta-2V(x)\bigl(1-V(y)\bigr),\qquad 2V(x)=\frac{x^{1-\beta}}\beta\bigl(1-(1-2\beta)x^\beta\bigr).
+\]
+After division by $x^{1-\beta}/\beta$ the first term does not depend on $x$, and the second one is smallest in absolute value for $x=y$, because $V(y)<1$. So it suffices that
+$1-u<(1-cu)(1-V(y))$ with $u=y^\beta$ and $c=1-2\beta$. By the formula for $V(y)$ this is equivalent to $(1-cu)^2y^{1-\beta}<4\beta^2y^\beta$, that is, to $g(y)<2\beta$ with $g(y)=y^{1/2-\beta}-(1-2\beta)y^{1/2}$. This holds because $g(1)=2\beta$ and
+$g'(y)=(\frac12-\beta)y^{-1/2}(y^{-\beta}-1)>0$. For $\beta=0$ we have $V(y)=y(1+\frac12\ln\frac1y)$, and the same steps lead to $\sqrt y\,(2+\ln\frac1y)<2$. The left side increases in $y\in(0,1]$ and equals $2$ at $y=1$.
+
+Suppose that a set of an optimal partition is $[0,x]\cup(y,1]$. If we replace it by the two sets $[0,x]$ and $(y,1]$, then by \eqref{eq:quad} $J$ changes by $-\langle\one_{[0,x]},L\one_{(y,1]}\rangle>0$. This is a contradiction.
+\end{proof}
+
+The rest of the proof uses programs. They are in the directory \texttt{code} at
+\begin{center}\small\url{https://github.com/yspennstate/age-intervals-and-the-modularity-of-affine-attachment-graphs}\end{center}
+\noindent They compute with double precision numbers. After every operation the result is moved outward to the next number, so that each computed interval contains the exact values. Logarithms and
+exponentials are taken from tables that were computed with $45$ decimal digits. The programs cover the range of $\delta$ by boxes in $\gamma\in[0,\frac12]$, and for this the conditions must have limits at $\gamma=0$. With
+\begin{equation}\label{eq:q}
+ q(t)=\frac1{1-2\gamma}\Bigl(\frac{1-t^\gamma}\gamma-2(1-\sqrt t)\Bigr),\qquad \chi(t)=2(1-\sqrt t)-(1+2\gamma)q(t)
+\end{equation}
+we have $V=\sqrt t\,(1-\gamma q)$, $\sqrt f=1+\gamma\chi$ and $\varphi=-\chi(1+\frac12\gamma\chi)$. The function $q$ extends continuously to $0\le\gamma\le\frac12$. The programs use that $q$ decreases in $t$ and in $\gamma$, and that $V$ decreases in $\gamma$. To see this, let
+$F(g)=(1-t^g)/g=\int_t^1r^{g-1}\,dr$ for $g>0$ and $F(0)=\ln\frac1t$. Then
+\[
+ q(t)=\frac{F(\gamma)-F(\frac12)}{1-2\gamma}=\frac12\int_0^1(-F')\bigl(\gamma+\theta(\tfrac12-\gamma)\bigr)\,d\theta,\qquad -F'(g)=\int_t^1r^{g-1}\ln\tfrac1r\,dr .
+\]
+The last integral decreases in $t$ and in $g$, and so $q$ decreases in $t$ and in $\gamma$. With the concave function $G(u)=1-t^{u/2}$ and $u=2\gamma$ we have
+$\gamma q(t)=G(1)-\frac{G(1)-G(u)}{1-u}$. The quotient is the slope of a chord of $G$ with one end at $1$, and it decreases in $u$. So $\gamma q$ increases in $\gamma$, and $V$ decreases.
+
+For $0<x\le y\le1$
+\begin{equation}\label{eq:c}
+ \langle\one_{[0,x]},L\one_{[0,y]}\rangle=2\gamma\sqrt{xy}\,\bigl(q(x)+q(y)-q(x/y)-\gamma q(x)q(y)\bigr).
+\end{equation}
+So every quantity below can be divided by $\gamma$, and the quotient is continuous on the closed range of $\gamma$.
+
+\subsection{At most four intervals}
+Suppose that an optimal partition has $n$ changes. \phantomsection\label{def:Sn}By \eqref{eq:S} $\sigma_n\le1$, where $\sigma_n$ is the minimum of
+\[
+ V(t_1)+\sum_{i=1}^n\Bigl[\varphi(t_i)+\Bigl(\frac{t_i}{t_{i+1}}\Bigr)^{1-\beta}\Bigr]
+\]
+over $0<t_1\le\dots\le t_n\le t_{n+1}=1$ and $\gamma\in[0,\frac12]$. Let $C_n(t)$ be the minimum of the sum over $i$ for fixed $\gamma$ and $t_1=t$. Then
+\[
+ C_{n+1}(t)=\varphi(t)+\min_{t\le u\le1}\Bigl[\Bigl(\frac tu\Bigr)^{1-\beta}+C_n(u)\Bigr].
+\]
+The program \texttt{countB.py} replaces the minima by lower bounds on $1030$ cells for $t$ and $256$ boxes for $\gamma$. The lower bounds satisfy $\sigma_4\ge1.0419$, and the bound for $C_5$ is larger than the bound for $C_4$ on every cell. As the recursion is monotone, the bounds increase from $n=4$ on, and
+$\sigma_n>1$ for all $n\ge4$. So there are at most three changes and at most four intervals.
+
+\subsection{Four intervals and repeated sets}
+We describe a partition into at most four intervals by the sequence of its sets, where consecutive sets are different. The sequences of length three are $010$ and $012$, and those of length four are $0101$, $0102$, $0120$, $0121$ and $0123$. By \cref{lem:ends} the sequences $010$ and $0120$ do not occur. For
+the other four sequences of length four the program \texttt{patterns.py} divides the set of all $(t_1,t_2,t_3,\gamma)$ with $0\le t_1\le t_2\le t_3\le1$ and $0\le\gamma\le\frac12$ into boxes. A box is dropped if one of the following conditions fails on the whole box:
+\begin{itemize}
+\item \eqref{eq:E2} at every change;
+\item $\psi_i=\psi_j$ at every change from $i$ to $j$;
+\item $\langle\one_I,L\one_{I'}\rangle\ge0$ if one of the sets is the union of the intervals $I$ and $I'$;
+\item $p_i(1)\ge m_i$ for the set $S_i$ that contains the last interval.
+\end{itemize}
+An optimal partition satisfies all of them. The third holds because the partition could otherwise be improved as in the proof of \cref{lem:ends}. The fourth says that $\psi_i(1)\ge0$ by \eqref{eq:ode}, and it holds because $\psi_i(1)$ is the largest of numbers with sum $0$. The other boxes are divided further. In the end no box is left. The numbers of boxes that were examined are $11891$, $18397$, $29263$ and $354197$ for the
+sequences $0101$, $0102$, $0121$ and $0123$. So an optimal partition has one interval, two intervals or the sequence $012$.
+
+\subsection{Two intervals}
+By \eqref{eq:quad} $\Phi(S_i)=\int_0^1a_ip_i-m_i^2$. For the partition into $[0,x]$, $(x,y]$, $(y,1]$ with $0<x\le y\le1$ the value of $J$ is therefore
+\begin{equation}\label{eq:J3}
+ J_3(x,y)=1+\frac{x+y-x^{1-\beta}y^\beta-y^{1-\beta}}\beta-V(x)^2-\bigl(V(y)-V(x)\bigr)^2-\bigl(1-V(y)\bigr)^2 ,
+\end{equation}
+where the fraction means $y\ln y-x\ln(y/x)$ for $\beta=0$. Two intervals with the change $c$ have the value $J_2(c)=J_3(c,1)$. For each of $256$ boxes that cover $\gamma\in[0,\frac12]$ the program \texttt{gap.py} finds one pair $(x,y)$ with
+\[
+ J_3(x,y)-\max_{0\le c\le1}J_2(c)\ge3.8\cdot10^{-5}\,\gamma .
+\]
+So two intervals are not optimal, and one interval, with the value $J_2(1)=0$, is not optimal either. This proves the first statement of \cref{thm:three}.
+
+\subsection{Uniqueness and values}
+For the sequence $012$ the programs \texttt{uniq.py} and \texttt{mu.py} drop boxes in the same way. They also drop a box if the matrix of second derivatives of $J_3$ is nowhere negative semidefinite on it. For $\delta\ge0.45$ and for $\delta=\frac14$ the boxes that are left lie, for each value or box of $\gamma$, in a convex polygon on which this matrix is negative
+definite. There $J_3$ is strictly concave, so the maximum is attained at one point only. For the seven values in \cref{tab:mu} the gradient of $J_3$ at the computed point is so small that the maximum lies within $10^{-30}$ of it. These last values were computed with $45$ decimal digits and an allowance for rounding, and not with interval arithmetic.
+This completes the proof of \cref{thm:three}.
+
+\section*{Open problems}
+\begin{enumerate}
+\item What happens for fixed $h$? \Cref{cor:graph} loses an error of order $h^{-1/2}$, and this comes from \eqref{eq:PA}: the maximum over all vertex sets also uses the fluctuations of the edge numbers. Is the difference
+$\modu(G_n^{h,\delta})-\mu_\delta$ of order $h^{-1/2}$, or do the fluctuations add less when the best partition is already forced by age?
+\item Is a partition of the vertices with nearly the largest score close to an age partition, in the sense that few vertices have to change their class? This needs a lower bound for the
+loss when a set of small measure is moved. The first term in \eqref{eq:move} gives one away from the changes, but it vanishes at a change.
+\item For which kernels are optimal partitions made of intervals? The proof uses that $L$ is positive near the diagonal and that the functions $\psi_i$ are semiconvex. For the graphon $1-\max(x,y)$ in \cite{KJS} the kernel that corresponds to $L$ has the diagonal value
+$(1-x)\bigl(1-\frac34(1-x)(1+x)^2\bigr)$. It is positive for $x<1$ and vanishes at $x=1$, so a new argument is needed to exclude infinitely many changes near $1$.
+\item What replaces $\mu_\delta$ in \cref{thm:main} for $-1<\delta\le0$? There $\gamma\le0$, the functional in \eqref{eq:Phi} is not positive, and the modularity comes from the fluctuations alone. It is not known whether age plays any role in an optimal partition.
+\item Is there a proof of \cref{thm:three} without a computer, and are $x$ and $y$ unique for every $\delta>0$? The method of \cref{sec:three} does not give uniqueness for small $\delta$: the best three intervals and the best two intervals have almost the same value, and very small boxes would be needed to separate the two critical points of $J_3$.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement
+No.~101041711). It was also supported by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Convex Nexus Capital, by the
+Israel Science Foundation (grant number 2258/19 and ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through
+its education credits program (credit 530550103).
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role there. Convex Nexus Capital is included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This work is part of the author's research project on AI systems proving mathematical problems. Claude Opus 5.6 (Anthropic) wrote the proofs, the text and the programs.
+Three separate Claude passes read parts of the work. The first re-derived the proofs of \cref{thm:main,thm:count,cor:graph} in an earlier draft. The second read the programs \texttt{countB.py}, \texttt{patterns.py} and \texttt{gap.py} and the
+tables they use, ran them again and compared their output with a program of its own. The third re-derived the proofs in the paper, read \texttt{uniq.py} and \texttt{mu.py}, ran \texttt{mu.py} and a part of \texttt{uniq.py} again, and computed \cref{tab:mu} with
+its own program. No mathematician has read the proofs or the programs. These checks are not peer review or formal verification.
+The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{9}
+\bibitem{JLMSS} S.~Janson, A.~Lo, C.~McDiarmid, K.~Skeja and F.~Skerman, \emph{Graphon colourings and limits of graph partitions}, preprint, 2026. arXiv:2610.38599
+\bibitem{KJS} F.~Klimm, N.~S.~Jones and M.~T.~Schaub, \emph{Modularity maximization for graphons}, SIAM J. Appl. Math. 82 (2022), no.~6, 1930--1952. \url{https://doi.org/10.1137/22M1492003}
+\bibitem{NG} M.~E.~J.~Newman and M.~Girvan, \emph{Finding and evaluating community structure in networks}, Phys. Rev. E 69 (2004), no.~2, 026113. \url{https://doi.org/10.1103/PhysRevE.69.026113}
+\bibitem{PA} Y.~Shmalo, \emph{The modularity of preferential attachment graphs}, preprint, 2026. \url{https://github.com/yspennstate/the-modularity-of-preferential-attachment-graphs}
+\end{thebibliography}
+
+\section*{Notation}
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.17\textwidth}>{\raggedright\arraybackslash}p{0.47\textwidth}>{\raggedright\arraybackslash}p{0.12\textwidth}>{\raggedright\arraybackslash}p{0.15\textwidth}@{}}
+\toprule
+Symbol & Meaning & Section & Definition\\
+\midrule
+$\modu(G)$ & modularity of the graph $G$ & \cref{sec:intro} & \eqref{eq:mod}\\
+$G_n^{h,\delta}$ & affine attachment graph; uniform attachment for $\delta=\infty$ & \cref{sec:intro} & p.~\pageref{def:G}\\
+$\beta$, $\gamma$ & $1/(2+\delta)$ and $\frac12-\beta$ & \cref{sec:intro} & \eqref{eq:beta}\\
+$a$, $A$, $p$, $B$, $z$ & indicator function of a set and the functions built from it & \cref{sec:intro} & \eqref{eq:AB}\\
+$\Phi_\delta=\Phi$, $\mu_\delta$ & value of a set; supremum over partitions of $[0,1]$ & \cref{sec:intro} & \eqref{eq:Phi}\\
+$w$, $f$ & $w=K1$ and $f(t)=tw(t)^2$ & \cref{sec:intro} & \eqref{eq:w}\\
+$\kappa$, $\tau$ & constants in the bound for the number of intervals & \cref{sec:intro} & \eqref{eq:N}\\
+$K$, $L$ & kernel of the attachment model; $K(s,t)-\frac12w(s)w(t)$ & \cref{sec:exist} & \eqref{eq:K}, \eqref{eq:quad}\\
+$\langle a,b\rangle$ & $\int_0^1ab$ & \cref{sec:exist} & p.~\pageref{def:br}\\
+$J$ & $\sum_i\Phi(a_i)$ & \cref{sec:exist} & \cref{lem:exist}\\
+$S_i$, $a_i$, $p_i$ & sets of an optimal partition, their indicator functions, their functions $p$ & \cref{sec:switch} & p.~\pageref{def:S}\\
+$m_i$, $\psi_i$ & $\frac12\langle w,a_i\rangle$ and $La_i$ & \cref{sec:switch} & \eqref{eq:psi}\\
+$U_i$, $M$ & set where $\psi_i$ is the largest; $\max_l\psi_l$ & \cref{sec:switch} & \cref{lem:U,lem:finite}\\
+change & common end point of two consecutive intervals & \cref{sec:switch} & p.~\pageref{def:ch}\\
+$t_n$, $N$ & the $n$th change; number of intervals & \cref{sec:intro} & \cref{thm:count}\\
+$V$, $\varphi$ & $\frac12\int_0^tw$ and $(1-f)/(1-2\beta)$ & \cref{sec:three} & p.~\pageref{def:V}\\
+$q$, $\chi$ & functions that remove the singularity at $\gamma=0$ & \cref{sec:three} & \eqref{eq:q}\\
+$\sigma_n$, $C_n$ & minima in the count of changes & \cref{sec:three} & p.~\pageref{def:Sn}\\
+$J_3$, $J_2$ & value of three and of two intervals & \cref{sec:three} & \eqref{eq:J3}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\end{document}

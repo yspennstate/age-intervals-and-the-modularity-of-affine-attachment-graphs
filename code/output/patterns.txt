@@ -1,0 +1,6 @@
+all g in [0,1/2], 256 rows
+0101 done: boxes 11891, left 0, {'E': 5458, 'L': 0, 'S': 488, 'F': 0}, 3s
+0102 done: boxes 18397, left 0, {'E': 5802, 'L': 0, 'S': 0, 'F': 3397}, 3s
+0121 done: boxes 29263, left 0, {'E': 12174, 'L': 0, 'S': 2376, 'F': 82}, 3s
+0123 done: boxes 354197, left 0, {'E': 80263, 'L': 0, 'F': 96836}, 25s
+EXCLUDED: all four patterns, every g in [0,1/2]

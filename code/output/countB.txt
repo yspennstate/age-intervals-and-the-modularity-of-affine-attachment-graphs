@@ -1,0 +1,4 @@
+cells of s: 1030, boxes of g: 256 (all of [0,1/2])
+lower bounds of S_1..S_5: [0.17754, 0.27302, 0.6092, 1.04198, 1.44779]  worst S_4 at g box 255
+min over cells of C_5 - C_4: 0.3676   time 120s
+S_4 > 1 and C_5 >= C_4: True
