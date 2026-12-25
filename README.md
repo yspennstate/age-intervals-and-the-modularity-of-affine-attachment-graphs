@@ -1,5 +1,7 @@
 # Age intervals and the modularity of affine attachment graphs
 
+Zenodo: [doi:10.5281/zenodo.25566504](https://doi.org/10.5281/zenodo.25566504) (all versions).
+
 Yitzchak Shmalo
 
 In an affine preferential attachment graph with h edges per vertex, the modularity tends, as the number of
