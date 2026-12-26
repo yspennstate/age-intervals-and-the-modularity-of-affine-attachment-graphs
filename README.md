@@ -12,7 +12,7 @@ of finitely many intervals. With interval arithmetic it proves that there are al
 
 ## Contents
 
-- `paper.tex`, `paper.pdf`: the paper.
+- `paper.tex`, [`paper.pdf`](paper.pdf): the paper.
 - `code/core.py`: interval arithmetic with outward rounding, and the tables of the function q.
 - `code/countB.py`: at most four intervals.
 - `code/patterns.py`: excludes the sequences 0101, 0102, 0121 and 0123.
